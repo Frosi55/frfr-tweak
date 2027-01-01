@@ -1,0 +1,180 @@
+<Window x:Class="FrFrTweak.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:FrFrTweak.Localization"
+        xmlns:vm="clr-namespace:FrFrTweak.ViewModels"
+        xmlns:v="clr-namespace:FrFrTweak.Views"
+        Title="FrFr Tweak" Width="1180" Height="780" MinWidth="980" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Brush.Background}"
+        Foreground="{DynamicResource Brush.Text}"
+        FontFamily="{StaticResource AppFont}" FontSize="13"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True"
+        FlowDirection="{Binding FlowDirection, Source={x:Static l:Loc.Instance}}">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:HomeViewModel}">
+            <v:HomeView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TweaksViewModel}">
+            <v:TweaksView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CleanupViewModel}">
+            <v:CleanupView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DiskViewModel}">
+            <v:DiskView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:HistoryViewModel}">
+            <v:HistoryView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <v:SettingsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AccountsViewModel}">
+            <v:AccountsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:GamesViewModel}">
+            <v:GamesView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:NetworkViewModel}">
+            <v:NetworkView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <DockPanel Margin="14">
+            <Border DockPanel.Dock="Top" Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}"
+                    BorderThickness="1,1,1,0" CornerRadius="14,14,0,0" Padding="18,12">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="{l:T lang.switch}" Command="{Binding ToggleLanguageCommand}" FontSize="12" Padding="10,4" Margin="0,0,10,0" />
+                        <Border Style="{StaticResource SegmentBar}">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton Style="{StaticResource Segment}" GroupName="TopTheme" Padding="8,5" ToolTip="{l:T settings.theme.light}"
+                                             AutomationProperties.Name="{l:T settings.theme.light}"
+                                             IsChecked="{Binding Settings.Theme, Converter={StaticResource Eq}, ConverterParameter=light}">
+                                    <Control Style="{StaticResource LineIcon}" Width="14" Height="14" Tag="{StaticResource Icon.Sun}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                                </RadioButton>
+                                <RadioButton Style="{StaticResource Segment}" GroupName="TopTheme" Padding="8,5" ToolTip="{l:T settings.theme.system}"
+                                             AutomationProperties.Name="{l:T settings.theme.system}"
+                                             IsChecked="{Binding Settings.Theme, Converter={StaticResource Eq}, ConverterParameter=system}">
+                                    <Grid><Control Style="{StaticResource LineIcon}" Width="14" Height="14" Tag="{StaticResource Icon.Auto}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" /><Control Style="{StaticResource SolidIcon}" Width="14" Height="14" Tag="{StaticResource Icon.AutoHalf}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" /></Grid>
+                                </RadioButton>
+                                <RadioButton Style="{StaticResource Segment}" GroupName="TopTheme" Padding="8,5" ToolTip="{l:T settings.theme.dark}"
+                                             AutomationProperties.Name="{l:T settings.theme.dark}"
+                                             IsChecked="{Binding Settings.Theme, Converter={StaticResource Eq}, ConverterParameter=dark}">
+                                    <Control Style="{StaticResource LineIcon}" Width="14" Height="14" Tag="{StaticResource Icon.Moon}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                                </RadioButton>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Control Style="{StaticResource LogoMark}" />
+                        <TextBlock Text="FrFr Tweak" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,0,0" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <Border Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="0,0,14,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="240" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,1,0">
+                        <DockPanel Margin="18">
+                            <Border DockPanel.Dock="Bottom" Background="{DynamicResource Brush.OkSoft}" CornerRadius="12" Padding="12" Margin="0,12,0,0">
+                                <StackPanel>
+                                    <Control Style="{StaticResource LineIcon}" Tag="{StaticResource Icon.Shield}" Foreground="{DynamicResource Brush.Ok}"
+                                             HorizontalAlignment="Left" Margin="0,0,0,6" />
+                                    <TextBlock Text="{l:T side.safe}" FontSize="12" LineHeight="19" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                                <StackPanel>
+                                    <RadioButton Style="{StaticResource NavItem}" Tag="{StaticResource Icon.Home}" Content="{l:T nav.home}"
+                                                 IsChecked="{Binding Page, Converter={StaticResource Eq}, ConverterParameter=home}" />
+                                    <RadioButton Style="{StaticResource NavItem}" Tag="{StaticResource Icon.Bolt}" Content="{l:T nav.tweaks}"
+                                                 IsChecked="{Binding Page, Converter={StaticResource Eq}, ConverterParameter=tweaks}" />
+                                    <RadioButton Style="{StaticResource NavItem}" Tag="{StaticResource Icon.Gamepad}" Content="{l:T nav.games}"
+                                                 IsChecked="{Binding Page, Converter={StaticResource Eq}, ConverterParameter=games}" />
+                                    <RadioButton Style="{StaticResource NavItem}" Tag="{StaticResource Icon.Network}" Content="{l:T nav.network}"
+                                                 IsChecked="{Binding Page, Converter={StaticResource Eq}, ConverterParameter=network}" />
+                                    <RadioButton Style="{StaticResource NavItem}" Tag="{StaticResource Icon.Broom}" Content="{l:T nav.cleanup}"
+                                                 IsChecked="{Binding Page, Converter={StaticResource Eq}, ConverterParameter=cleanup}" />
+                                    <RadioButton Style="{StaticResource NavItem}" Tag="{StaticResource Icon.Disk}" Content="{l:T nav.disk}"
+                                                 IsChecked="{Binding Page, Converter={StaticResource Eq}, ConverterParameter=disk}" />
+                                    <RadioButton Style="{StaticResource NavItem}" Tag="{StaticResource Icon.Undo}" Content="{l:T nav.history}"
+                                                 IsChecked="{Binding Page, Converter={StaticResource Eq}, ConverterParameter=history}" />
+                                    <RadioButton Style="{StaticResource NavItem}" Tag="{StaticResource Icon.Gear}" Content="{l:T nav.settings}"
+                                                 IsChecked="{Binding Page, Converter={StaticResource Eq}, ConverterParameter=settings}" />
+                                    <RadioButton Style="{StaticResource NavItem}" Tag="{StaticResource Icon.User}" Content="{l:T nav.accounts}"
+                                                 IsChecked="{Binding Page, Converter={StaticResource Eq}, ConverterParameter=accounts}" />
+                                </StackPanel>
+                            </ScrollViewer>
+                        </DockPanel>
+                    </Border>
+
+                    <Grid Grid.Column="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="2" Background="{DynamicResource Brush.AccentSoft}" CornerRadius="11" Margin="20,14,20,0" Padding="13,8"
+                                Visibility="{Binding Update.Available, Converter={StaticResource BoolVis}}">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button Content="{l:T update.open}" Command="{Binding Update.OpenCommand}" Style="{StaticResource Button.Primary}" Margin="0,0,8,0" />
+                                    <Button Content="{l:T common.later}" Command="{Binding Update.DismissCommand}" Style="{StaticResource Button.Link}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE896;" Foreground="{DynamicResource Brush.Accent}" />
+                                    <TextBlock Text="{Binding Update.Message}" Foreground="{DynamicResource Brush.Accent}" Margin="10,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Grid.Row="0" Background="{DynamicResource Brush.DangerSoft}" CornerRadius="11" Margin="20,14,20,0" Padding="13,8"
+                                Visibility="{Binding IsAdmin, Converter={StaticResource NotBoolVis}}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xE7BA;" Foreground="{DynamicResource Brush.Danger}" />
+                                <TextBlock Text="{l:T banner.notAdmin}" Foreground="{DynamicResource Brush.Danger}" Margin="10,0,0,0"
+                                           VerticalAlignment="Center" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Row="1" Background="{DynamicResource Brush.WarnSoft}" CornerRadius="11" Margin="20,14,20,0" Padding="13,8"
+                                Visibility="{Binding RestartRequired, Converter={StaticResource BoolVis}}">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button Content="{l:T restart.now}" Command="{Binding RestartCommand}" Margin="0,0,8,0" />
+                                    <Button Content="{l:T common.later}" Command="{Binding DismissRestartCommand}" Style="{StaticResource Button.Link}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE777;" Foreground="{DynamicResource Brush.Warn}" />
+                                    <TextBlock Text="{l:T banner.restart}" Foreground="{DynamicResource Brush.Warn}" Margin="10,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <ContentControl Grid.Row="3" Content="{Binding CurrentPage, NotifyOnTargetUpdated=True}" Focusable="False">
+                            <ContentControl.RenderTransform>
+                                <TranslateTransform />
+                            </ContentControl.RenderTransform>
+                            <ContentControl.Triggers>
+                                <EventTrigger RoutedEvent="Binding.TargetUpdated">
+                                    <BeginStoryboard Storyboard="{StaticResource FadeIn}" />
+                                </EventTrigger>
+                            </ContentControl.Triggers>
+                        </ContentControl>
+                    </Grid>
+                </Grid>
+            </Border>
+        </DockPanel>
+    </Grid>
+</Window>

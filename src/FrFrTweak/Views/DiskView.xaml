@@ -1,0 +1,227 @@
+<UserControl x:Class="FrFrTweak.Views.DiskView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:FrFrTweak.Localization">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="20,18,20,12">
+            <DockPanel>
+                <Control DockPanel.Dock="Right" Style="{StaticResource Spinner}" Visibility="{Binding Busy, Converter={StaticResource BoolVis}}" />
+                <TextBlock Text="{l:T disk.title}" Style="{StaticResource Text.Title}" />
+            </DockPanel>
+            <TextBlock Text="{l:T disk.subtitle}" Style="{StaticResource Text.Muted}" Margin="0,4,0,16" />
+            <Border Style="{StaticResource SegmentBar}"><StackPanel Orientation="Horizontal">
+                <RadioButton Style="{StaticResource Segment}" Content="{l:T disk.tab.explorer}"
+                             IsChecked="{Binding Tab, Converter={StaticResource Eq}, ConverterParameter=explorer}" />
+                <RadioButton Style="{StaticResource Segment}" Content="{l:T disk.tab.downloads}"
+                             IsChecked="{Binding Tab, Converter={StaticResource Eq}, ConverterParameter=downloads}" />
+                <RadioButton Style="{StaticResource Segment}" Content="{l:T disk.tab.apps}"
+                             IsChecked="{Binding Tab, Converter={StaticResource Eq}, ConverterParameter=apps}" />
+                <RadioButton Style="{StaticResource Segment}" Content="{l:T disk.tab.caches}"
+                             IsChecked="{Binding Tab, Converter={StaticResource Eq}, ConverterParameter=caches}" />
+            </StackPanel></Border>
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="20,0,20,14" Visibility="{Binding Tab, Converter={StaticResource EqVis}, ConverterParameter=explorer}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <DockPanel Margin="0,0,0,10">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="{l:T disk.rescan}" Command="{Binding RescanCommand}" Margin="0,0,8,0" />
+                    <Button Content="{l:T disk.openExplorer}" Command="{Binding OpenInExplorerCommand}" />
+                </StackPanel>
+                <Button Command="{Binding UpCommand}" Margin="0,0,10,0" Padding="10,7" ToolTip="{l:T disk.up}">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE74A;" FontSize="13" />
+                </Button>
+                <TextBlock Text="{Binding CurrentPath}" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                           FlowDirection="LeftToRight" HorizontalAlignment="Left" />
+            </DockPanel>
+            <Border Grid.Row="1" Style="{StaticResource Card}" Padding="6">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Entries}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource Button.Ghost}" HorizontalContentAlignment="Stretch" Padding="12,8"
+                                        Command="{Binding DataContext.OpenEntryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="160" />
+                                            <ColumnDefinition Width="90" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Style="{StaticResource Icon}" Text="{Binding Glyph}" Foreground="{DynamicResource Brush.Muted}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Name}" Margin="12,0,12,0" VerticalAlignment="Center" FlowDirection="LeftToRight" HorizontalAlignment="Left"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <ProgressBar Grid.Column="2" Style="{StaticResource UsageBar}" Value="{Binding Percent, Mode=OneWay}"
+                                                     VerticalAlignment="Center" Margin="0,0,12,0" />
+                                        <TextBlock Grid.Column="3" Text="{Binding SizeText}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                   FontWeight="SemiBold" />
+                                    </Grid>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="20,0,20,14" Visibility="{Binding Tab, Converter={StaticResource EqVis}, ConverterParameter=downloads}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="{l:T downloads.intro}" Style="{StaticResource Text.Muted}" Margin="0,0,0,10" />
+            <Border Grid.Row="1" Style="{StaticResource Card}" Padding="6">
+                <Grid>
+                    <TextBlock Text="{l:T downloads.empty}" Style="{StaticResource Text.Muted}" Margin="12"
+                               Visibility="{Binding Files.Count, Converter={StaticResource NoCountVis}}" />
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding Files}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="12,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="90" />
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox IsChecked="{Binding IsSelected}" Padding="0" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Name}" Margin="12,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                                   ToolTip="{Binding Path}" />
+                                        <ContentControl Grid.Column="2" Style="{StaticResource Chip}" Tag="info" Content="{Binding Tag}" Margin="0,0,12,0"
+                                                        Visibility="{Binding Tag, Converter={StaticResource TextVis}}" />
+                                        <TextBlock Grid.Column="3" Text="{Binding DateText}" Style="{StaticResource Text.Muted}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="4" Text="{Binding SizeText}" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+            <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="16,12">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="{l:T downloads.move}" Command="{Binding MoveFilesCommand}" Style="{StaticResource Button.Primary}" Margin="0,0,8,0" />
+                        <Button Content="{l:T downloads.delete}" Command="{Binding DeleteFilesCommand}" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="{Binding FilesSelectedText}" FontWeight="SemiBold" />
+                        <WrapPanel Margin="0,6,0,0" Visibility="{Binding HasTargets, Converter={StaticResource BoolVis}}">
+                            <TextBlock Text="{l:T downloads.target}" Style="{StaticResource Text.Muted}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <ItemsControl ItemsSource="{Binding Targets}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <RadioButton Style="{StaticResource Segment}" GroupName="Target" Content="{Binding Text}"
+                                                     IsChecked="{Binding IsSelected}" Margin="0,0,6,0" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </WrapPanel>
+                        <TextBlock Text="{l:T downloads.noTarget}" Style="{StaticResource Text.Muted}" Margin="0,6,0,0"
+                                   Visibility="{Binding HasTargets, Converter={StaticResource NotBoolVis}}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="20,0,20,14" Visibility="{Binding Tab, Converter={StaticResource EqVis}, ConverterParameter=apps}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="{l:T apps.intro}" Style="{StaticResource Text.Muted}" Margin="0,0,0,10" />
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="{l:T apps.empty}" Style="{StaticResource Text.Muted}"
+                               Visibility="{Binding Apps.Count, Converter={StaticResource NoCountVis}}" />
+                    <ItemsControl ItemsSource="{Binding Apps}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="16,14">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,16,0">
+                                            <TextBlock Text="{Binding Name}" Style="{StaticResource Text.Subtitle}" />
+                                            <TextBlock Text="{Binding Location}" Style="{StaticResource Text.Muted}" Margin="0,2,0,0" FlowDirection="LeftToRight"
+                                                       HorizontalAlignment="Left" />
+                                            <TextBlock Text="{Binding Tip}" Style="{StaticResource Text.Body}" Margin="0,8,0,0" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                                            <TextBlock Text="{Binding SizeText}" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                                            <Button Content="{l:T apps.openFolder}" Command="{Binding OpenCommand}" Margin="0,10,0,0" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="20,0,20,14" Visibility="{Binding Tab, Converter={StaticResource EqVis}, ConverterParameter=caches}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="{l:T caches.intro}" Style="{StaticResource Text.Muted}" Margin="0,0,0,10" />
+            <Border Grid.Row="1" Style="{StaticResource Card}" Padding="6">
+                <Grid>
+                    <TextBlock Text="{l:T caches.empty}" Style="{StaticResource Text.Muted}" Margin="12"
+                               Visibility="{Binding Caches.Count, Converter={StaticResource NoCountVis}}" />
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding Caches}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="12,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="90" />
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox IsChecked="{Binding IsSelected}" Padding="0" />
+                                        <StackPanel Grid.Column="1" Margin="12,0">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding Path}" Style="{StaticResource Text.Muted}" FlowDirection="LeftToRight" HorizontalAlignment="Left" />
+                                        </StackPanel>
+                                        <Button Grid.Column="2" Content="{l:T apps.openFolder}" Command="{Binding OpenCommand}" Style="{StaticResource Button.Link}"
+                                                Margin="0,0,12,0" />
+                                        <TextBlock Grid.Column="3" Text="{Binding SizeText}" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+            <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="16,12">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="{l:T caches.delete}" Command="{Binding DeleteCachesCommand}" Style="{StaticResource Button.Primary}" />
+                    <TextBlock Text="{Binding CachesSelectedText}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

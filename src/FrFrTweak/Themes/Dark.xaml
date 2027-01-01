@@ -1,0 +1,28 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="Brush.Background" Color="#141413" />
+    <SolidColorBrush x:Key="Brush.Surface" Color="#1E1E1D" />
+    <SolidColorBrush x:Key="Brush.SurfaceAlt" Color="#0DFFFFFF" />
+    <SolidColorBrush x:Key="Brush.Border" Color="#14FFFFFF" />
+    <SolidColorBrush x:Key="Brush.BorderStrong" Color="#33FFFFFF" />
+    <SolidColorBrush x:Key="Brush.Text" Color="#EDEDEB" />
+    <SolidColorBrush x:Key="Brush.Muted" Color="#A3A29C" />
+    <SolidColorBrush x:Key="Brush.Accent" Color="#7AA5F5" />
+    <SolidColorBrush x:Key="Brush.AccentText" Color="#1A1A19" />
+    <SolidColorBrush x:Key="Brush.AccentSoft" Color="#247AA5F5" />
+    <SolidColorBrush x:Key="Brush.Fill" Color="#EDEDEB" />
+    <SolidColorBrush x:Key="Brush.FillText" Color="#1A1A19" />
+    <SolidColorBrush x:Key="Brush.Hover" Color="#12FFFFFF" />
+    <SolidColorBrush x:Key="Brush.Pressed" Color="#20FFFFFF" />
+    <SolidColorBrush x:Key="Brush.Track" Color="#14FFFFFF" />
+    <SolidColorBrush x:Key="Brush.Ok" Color="#5FCF8D" />
+    <SolidColorBrush x:Key="Brush.OkSoft" Color="#215FCF8D" />
+    <SolidColorBrush x:Key="Brush.Info" Color="#7AA5F5" />
+    <SolidColorBrush x:Key="Brush.InfoSoft" Color="#247AA5F5" />
+    <SolidColorBrush x:Key="Brush.Warn" Color="#E8B84A" />
+    <SolidColorBrush x:Key="Brush.WarnSoft" Color="#21E8B84A" />
+    <SolidColorBrush x:Key="Brush.Danger" Color="#F08080" />
+    <SolidColorBrush x:Key="Brush.DangerText" Color="#1A1A19" />
+    <SolidColorBrush x:Key="Brush.DangerSoft" Color="#21F08080" />
+    <SolidColorBrush x:Key="Brush.NeutralSoft" Color="#0DFFFFFF" />
+</ResourceDictionary>

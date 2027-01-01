@@ -1,0 +1,145 @@
+<UserControl x:Class="FrFrTweak.Views.TweaksView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:FrFrTweak.Views"
+             xmlns:l="clr-namespace:FrFrTweak.Localization">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="20,18,20,10">
+            <DockPanel>
+                <Grid DockPanel.Dock="Right" Width="64" Height="64" ToolTip="{Binding ScoreText}">
+                    <v:RingGauge Value="{Binding Score}" StrokeThickness="6" Track="{DynamicResource Brush.Track}" Fill="{DynamicResource Brush.Accent}" />
+                    <TextBlock FlowDirection="LeftToRight" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="15">
+                        <Run Text="{Binding Score, Mode=OneWay}" /><Run Text="%" FontSize="11" Foreground="{DynamicResource Brush.Muted}" />
+                    </TextBlock>
+                </Grid>
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{l:T tweaks.title}" Style="{StaticResource Text.Title}" />
+                        <Control Style="{StaticResource Spinner}" Margin="14,0,0,0" Visibility="{Binding Loading, Converter={StaticResource BoolVis}}" />
+                    </StackPanel>
+                    <TextBlock Text="{l:T tweaks.subtitle}" Style="{StaticResource Text.Muted}" Margin="0,4,0,0" />
+                    <TextBlock Text="{Binding ScoreText}" Style="{StaticResource Text.Muted}" Foreground="{DynamicResource Brush.Accent}" Margin="0,4,0,0" />
+                </StackPanel>
+            </DockPanel>
+            <DockPanel Margin="0,16,0,0">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="{l:T tweaks.expandAll}" Command="{Binding ExpandAllCommand}" Style="{StaticResource Button.Link}" />
+                    <Button Content="{l:T tweaks.collapseAll}" Command="{Binding CollapseAllCommand}" Style="{StaticResource Button.Link}" Margin="6,0,0,0" />
+                </StackPanel>
+                <WrapPanel>
+                    <TextBlock Text="{l:T tweaks.presets}" Style="{StaticResource Text.Muted}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <Button Command="{Binding PresetCommand}" CommandParameter="light" Margin="0,0,8,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE706;" FontSize="13" Foreground="{DynamicResource Brush.Accent}" />
+                            <TextBlock Text="{l:T preset.light}" Margin="8,0,0,0" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding PresetCommand}" CommandParameter="balanced" Margin="0,0,8,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE9F5;" FontSize="13" Foreground="{DynamicResource Brush.Accent}" />
+                            <TextBlock Text="{l:T preset.balanced}" Margin="8,0,0,0" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding PresetCommand}" CommandParameter="maximum" Margin="0,0,8,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE945;" FontSize="13" Foreground="{DynamicResource Brush.Accent}" />
+                            <TextBlock Text="{l:T preset.maximum}" Margin="8,0,0,0" />
+                        </StackPanel>
+                    </Button>
+                    <Button Content="{l:T preset.none}" Command="{Binding PresetCommand}" CommandParameter="none" Style="{StaticResource Button.Link}" />
+                </WrapPanel>
+            </DockPanel>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="12,0,20,14">
+            <ItemsControl ItemsSource="{Binding Groups}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Expander Style="{StaticResource Section}" IsExpanded="{Binding IsExpanded, Mode=TwoWay}" Margin="0,4,0,8">
+                            <Expander.Header>
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <ProgressBar Style="{StaticResource UsageBar}" Width="70" Value="{Binding AppliedPercent, Mode=OneWay}" VerticalAlignment="Center"
+                                                     Foreground="{DynamicResource Brush.Ok}" Margin="0,0,10,0" />
+                                        <TextBlock Text="{Binding AppliedText}" Style="{StaticResource Text.Muted}" VerticalAlignment="Center" Margin="0,0,14,0" />
+                                        <Button Content="{l:T tweaks.selectGroup}" Command="{Binding ToggleAllCommand}" Style="{StaticResource Button.Link}" />
+                                    </StackPanel>
+                                    <Border Style="{StaticResource IconBadge}" Width="34" Height="34" Margin="0,0,12,0">
+                                        <TextBlock Style="{StaticResource BadgeIcon}" Text="{Binding Icon}" FontSize="15" />
+                                    </Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Title}" Style="{StaticResource Text.Section}" />
+                                        <TextBlock Text="{Binding Description}" Style="{StaticResource Text.Muted}" FontSize="12" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Expander.Header>
+                            <ItemsControl ItemsSource="{Binding Items}" Margin="8,0,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border x:Name="Card" Style="{StaticResource Card.Hover}" Margin="0,0,0,8" Padding="16,14">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <CheckBox IsChecked="{Binding IsSelected}" IsEnabled="{Binding IsAvailable}" Padding="0"
+                                                          VerticalAlignment="Top" Margin="0,2,0,0" />
+                                                <StackPanel Grid.Column="1" Margin="14,0,0,0">
+                                                    <WrapPanel>
+                                                        <TextBlock Text="{Binding Title}" Style="{StaticResource Text.Subtitle}" Margin="0,0,10,4" />
+                                                        <ContentControl Style="{StaticResource Chip}" Tag="{Binding RiskKind}" Content="{Binding RiskText}" Margin="0,0,6,4" />
+                                                        <ContentControl Style="{StaticResource Chip}" Tag="{Binding StatusKind}" Content="{Binding StatusText}" Margin="0,0,6,4" />
+                                                        <ContentControl Style="{StaticResource Chip}" Content="{Binding Extra}" Margin="0,0,6,4"
+                                                                        Visibility="{Binding Extra, Converter={StaticResource TextVis}}" />
+                                                    </WrapPanel>
+                                                    <TextBlock Text="{Binding WhatItDoes}" Style="{StaticResource Text.Body}" Margin="0,4,0,0" />
+                                                    <DockPanel Margin="0,6,0,0">
+                                                        <TextBlock DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="&#xE7B3;" FontSize="12" Foreground="{DynamicResource Brush.Muted}"
+                                                                   VerticalAlignment="Top" Margin="0,3,8,0" />
+                                                        <TextBlock Text="{Binding Notice}" Style="{StaticResource Text.Muted}" />
+                                                    </DockPanel>
+                                                    <TextBlock Text="{Binding UnavailableReason}" Foreground="{DynamicResource Brush.Warn}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                                               Visibility="{Binding UnavailableReason, Converter={StaticResource TextVis}}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource Brush.Accent}" />
+                                                <Setter TargetName="Card" Property="Background" Value="{DynamicResource Brush.AccentSoft}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsAvailable}" Value="False">
+                                                <Setter TargetName="Card" Property="Opacity" Value="0.6" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Expander>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0" Padding="20,12" CornerRadius="0,0,14,0">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Command="{Binding RunCommand}" Style="{StaticResource Button.Primary}" Padding="20,9">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE768;" FontSize="13" />
+                        <TextBlock Text="{l:T tweaks.run}" Margin="8,0,0,0" />
+                    </StackPanel>
+                </Button>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding SelectedText}" FontWeight="SemiBold" />
+                    <TextBlock Text="{l:T tweaks.footer}" Style="{StaticResource Text.Muted}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

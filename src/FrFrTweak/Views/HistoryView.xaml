@@ -1,0 +1,70 @@
+<UserControl x:Class="FrFrTweak.Views.HistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:FrFrTweak.Localization">
+    <ScrollViewer Style="{StaticResource Page}">
+        <StackPanel>
+            <TextBlock Text="{l:T history.title}" Style="{StaticResource Text.Title}" />
+            <TextBlock Text="{l:T history.subtitle}" Style="{StaticResource Text.Muted}" Margin="0,4,0,16" />
+            <WrapPanel Margin="0,0,0,12">
+                <Button Content="{l:T history.systemRestore}" Command="{Binding OpenSystemRestoreCommand}" Margin="0,0,8,8" />
+                <Button Content="{l:T history.openRoot}" Command="{Binding OpenRootCommand}" Margin="0,0,8,8" />
+                <Button Content="{l:T history.refresh}" Command="{Binding RefreshCommand}" Style="{StaticResource Button.Link}" Margin="0,0,8,8" />
+            </WrapPanel>
+
+            <Border Style="{StaticResource Card}" Visibility="{Binding IsEmpty, Converter={StaticResource BoolVis}}">
+                <TextBlock Text="{l:T history.empty}" Style="{StaticResource Text.Muted}" />
+            </Border>
+
+            <ItemsControl ItemsSource="{Binding Sessions}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,10">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <Button Content="{l:T history.openFolder}" Command="{Binding OpenFolderCommand}" Style="{StaticResource Button.Link}" Margin="0,0,8,0" />
+                                        <Button Content="{l:T history.undoAll}" Command="{Binding UndoAllCommand}" />
+                                    </StackPanel>
+                                    <WrapPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding DateText}" Style="{StaticResource Text.Subtitle}" Margin="0,0,10,0" FlowDirection="LeftToRight" />
+                                        <ContentControl Style="{StaticResource Chip}" Tag="{Binding RestorePointKind}" Content="{Binding RestorePointText}" Margin="0,0,6,0" />
+                                        <ContentControl Style="{StaticResource Chip}" Content="{Binding CountText}" />
+                                    </WrapPanel>
+                                </DockPanel>
+                                <ItemsControl ItemsSource="{Binding Records}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0" Padding="0,9">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="70" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Time}" Style="{StaticResource Text.Muted}" VerticalAlignment="Center" FlowDirection="LeftToRight"
+                                                               HorizontalAlignment="Left" />
+                                                    <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                                                        <WrapPanel>
+                                                            <TextBlock Text="{Binding Title}" Margin="0,0,8,0" TextWrapping="Wrap" />
+                                                            <ContentControl Style="{StaticResource Chip}" Content="{Binding KindText}" Margin="0,0,6,0" />
+                                                            <ContentControl Style="{StaticResource Chip}" Tag="{Binding StatusKind}" Content="{Binding StatusText}" />
+                                                        </WrapPanel>
+                                                        <TextBlock Text="{Binding Detail}" Style="{StaticResource Text.Muted}" Margin="0,2,0,0"
+                                                                   Visibility="{Binding Detail, Converter={StaticResource TextVis}}" />
+                                                    </StackPanel>
+                                                    <Button Grid.Column="2" Content="{l:T history.undo}" Command="{Binding UndoCommand}"
+                                                            VerticalAlignment="Center" Visibility="{Binding CanUndo, Converter={StaticResource BoolVis}}" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

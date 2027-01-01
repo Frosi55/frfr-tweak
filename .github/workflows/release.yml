@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Publish
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '0.0.0-dev' }
+          dotnet publish src/FrFrTweak/FrFrTweak.csproj -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true `
+            -p:Version=$version -o publish
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item publish/FrFr-Tweak.exe dist/FrFr-Tweak.exe
+          $hash = (Get-FileHash dist/FrFr-Tweak.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  FrFr-Tweak.exe" | Out-File dist/FrFr-Tweak.exe.sha256 -Encoding ascii -NoNewline
+          "SHA-256: $hash" | Out-File -Append $env:GITHUB_STEP_SUMMARY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FrFr-Tweak
+          path: dist/*
+
+      - name: Create release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/FrFr-Tweak.exe
+            dist/FrFr-Tweak.exe.sha256
+          generate_release_notes: true
